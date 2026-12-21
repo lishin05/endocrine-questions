@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>內分泌系統｜生活情境提問</title>
+<style>
+  :root {
+    --bg: #101d35;
+    --panel: #1b2d4b;
+    --card: #f5f1fb;
+    --card-alt: #fff8e9;
+    --ink: #17243b;
+    --accent: #f4c66a;
+    --muted: #c8d3e5;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    min-height: 100vh;
+    padding: clamp(22px, 3vw, 54px);
+    color: white;
+    background:
+      radial-gradient(ellipse at 12% 8%, rgba(93,119,170,.28), transparent 34%),
+      radial-gradient(ellipse at 88% 92%, rgba(130,100,166,.22), transparent 36%),
+      var(--bg);
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+  }
+  .page { width: min(100%, 1800px); margin: 0 auto; }
+  header {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: clamp(22px, 2.6vw, 42px);
+  }
+  .eyebrow {
+    margin: 0 0 10px;
+    color: var(--accent);
+    font-size: clamp(15px, 1.2vw, 22px);
+    font-weight: 800;
+    letter-spacing: .18em;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(34px, 3.3vw, 62px);
+    line-height: 1.15;
+    letter-spacing: .04em;
+  }
+  .hint {
+    color: var(--muted);
+    font-size: clamp(15px, 1.15vw, 21px);
+    white-space: nowrap;
+    padding-bottom: 5px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(14px, 1.35vw, 24px);
+  }
+  .question {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: clamp(230px, 31vh, 350px);
+    padding: clamp(24px, 2.3vw, 42px);
+    border: 2px solid rgba(255,255,255,.55);
+    border-radius: 22px;
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: 0 12px 28px rgba(0,0,0,.2);
+    text-align: center;
+    font-size: clamp(23px, 1.85vw, 35px);
+    font-weight: 650;
+    line-height: 1.55;
+    letter-spacing: .025em;
+    cursor: pointer;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    outline: none;
+  }
+  .question:nth-child(3n + 2) { background: var(--card-alt); }
+  .question:hover, .question:focus-visible {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 36px rgba(0,0,0,.32);
+    border-color: var(--accent);
+  }
+  .number {
+    position: absolute;
+    top: 17px;
+    left: 20px;
+    color: #68758d;
+    font-size: clamp(14px, 1vw, 18px);
+    font-weight: 800;
+    letter-spacing: .12em;
+  }
+  .question.active {
+    position: fixed;
+    z-index: 5;
+    inset: 7vh 7vw;
+    min-height: 0;
+    padding: 8vw;
+    font-size: clamp(34px, 4.2vw, 76px);
+    border: 5px solid var(--accent);
+    box-shadow: 0 0 0 100vmax rgba(5,12,25,.88), 0 24px 70px rgba(0,0,0,.5);
+    transform: none;
+  }
+  .question.active .number { top: 28px; left: 34px; font-size: 22px; }
+  .close-note {
+    display: none;
+    position: fixed;
+    z-index: 6;
+    right: 9vw;
+    bottom: 9vh;
+    color: white;
+    font-size: 18px;
+    pointer-events: none;
+  }
+  body.spotlight .close-note { display: block; }
+  footer {
+    margin-top: 22px;
+    color: var(--muted);
+    text-align: right;
+    font-size: clamp(13px, .95vw, 17px);
+  }
+  @media (max-width: 1100px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .question { min-height: 260px; font-size: clamp(22px, 3vw, 32px); }
+    header { align-items: start; flex-direction: column; gap: 10px; }
+    .hint { white-space: normal; }
+  }
+  @media (max-width: 620px) {
+    body { padding: 20px; }
+    .grid { grid-template-columns: 1fr; }
+    .question { min-height: 210px; font-size: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header>
+    <div>
+      <p class="eyebrow">BIOLOGY · THINK & DISCUSS</p>
+      <h1>內分泌系統｜生活情境提問</h1>
+    </div>
+    <div class="hint">點選任一題，可放大投影；按 Esc 或再點一次返回</div>
+  </header>
+
+  <section class="grid" aria-label="八個生活情境問題">
+    <article class="question" tabindex="0"><span class="number">QUESTION 01</span>台中一名女高中生因為醫療疏失，導致容易突然抽搐昏倒，每天要吞 30 顆鈣片才能維持體內鈣平衡，為什麼會這樣？</article>
+    <article class="question" tabindex="0"><span class="number">QUESTION 02</span>香港賭王死前注射多隻「強心針」，可能是為了爭取最後和家人最後見面的時間。「強心針」可能是什麼？</article>
+    <article class="question" tabindex="0"><span class="number">QUESTION 03</span>身體裡的哪一種物質分泌不足或作用不佳會造成糖尿病呢？</article>
+    <article class="question" tabindex="0"><span class="number">QUESTION 04</span>同學說他最近吃很多卻變瘦了，我該羨慕還是叫他去看醫生？</article>
+    <article class="question" tabindex="0"><span class="number">QUESTION 05</span>變性人大賽泰國冠軍「變回男性」，他停止注射的藥物是什麼呢？</article>
+    <article class="question" tabindex="0"><span class="number">QUESTION 06</span>經過一家火鍋店，裡面的店員都是小孩，仔細一看臉卻都很成熟，這是怎麼回事？</article>
+    <article class="question" tabindex="0"><span class="number">QUESTION 07</span>聽說打針就能長高？真的有「長高針」這種東西嗎？</article>
+    <article class="question" tabindex="0"><span class="number">QUESTION 08</span>荷爾蒙（激素）是什麼？和酵素有何不同？</article>
+  </section>
+  <footer>觀察情境・提出假設・追問原因</footer>
+</main>
+<div class="close-note">按 Esc 返回全部問題</div>
+<script>
+  const cards = [...document.querySelectorAll('.question')];
+  function closeSpotlight() {
+    cards.forEach(card => card.classList.remove('active'));
+    document.body.classList.remove('spotlight');
+  }
+  cards.forEach(card => {
+    const activate = () => {
+      if (card.classList.contains('active')) closeSpotlight();
+      else {
+        closeSpotlight();
+        card.classList.add('active');
+        document.body.classList.add('spotlight');
+      }
+    };
+    card.addEventListener('click', activate);
+    card.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        activate();
+      }
+    });
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeSpotlight();
+  });
+</script>
+</body>
+</html>
